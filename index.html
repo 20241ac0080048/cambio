@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobalX | Câmbio Inteligente</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Fontes e Ícones -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="background-blobs"></div>
+    
+    <main class="app-container">
+        <header>
+            <div class="logo">
+                <i class="ph ph-planet"></i>
+                <h1>Global<span>X</span></h1>
+            </div>
+            <p>Taxas em tempo real para nômades digitais.</p>
+        </header>
+
+        <section class="converter-card">
+            <div class="input-group">
+                <label for="amount">Valor para converter</label>
+                <div class="input-wrapper">
+                    <span class="currency-symbol">$</span>
+                    <input type="number" id="amount" placeholder="0,00" step="0.01">
+                </div>
+            </div>
+
+            <div class="selection-container">
+                <div class="select-box">
+                    <label>De</label>
+                    <select id="fromCurrency">
+                        <option value="USD" selected>USD - Dólar Americano</option>
+                        <option value="BRL">BRL - Real Brasileiro</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - Libra Esterlina</option>
+                        <option value="JPY">JPY - Iene Japonês</option>
+                    </select>
+                </div>
+
+                <button id="swapBtn" class="swap-button" title="Inverter Moedas">
+                    <i class="ph ph-arrows-left-right"></i>
+                </button>
+
+                <div class="select-box">
+                    <label>Para</label>
+                    <select id="toCurrency">
+                        <option value="BRL" selected>BRL - Real Brasileiro</option>
+                        <option value="USD">USD - Dólar Americano</option>
+                        <option value="EUR">EUR - Euro</option>
+                        <option value="GBP">GBP - Libra Esterlina</option>
+                        <option value="JPY">JPY - Iene Japonês</option>
+                    </select>
+                </div>
+            </div>
+
+            <button id="convertBtn">
+                <span id="btnText">Converter Agora</span>
+                <div id="loader" class="loader hidden"></div>
+            </button>
+
+            <div id="resultContainer" class="result-container hidden">
+                <p id="exchangeRateText"></p>
+                <h2 id="finalValue"></h2>
+            </div>
+        </section>
+
+        <footer>
+            <p>Dados atualizados via ExchangeRate API</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
